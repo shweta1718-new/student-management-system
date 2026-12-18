@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS student_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE student_management;
+
+CREATE TABLE IF NOT EXISTS admins (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL,
+ email VARCHAR(150) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS students (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ roll_no VARCHAR(30) NOT NULL UNIQUE,
+ name VARCHAR(120) NOT NULL,
+ email VARCHAR(150) NOT NULL,
+ course VARCHAR(100) NOT NULL,
+ semester VARCHAR(30) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS attendance (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ student_id INT NOT NULL,
+ attendance_date DATE NOT NULL,
+ status ENUM('Present','Absent') NOT NULL,
+ UNIQUE KEY one_record_per_day (student_id, attendance_date),
+ FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
